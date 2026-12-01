@@ -28,10 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
             setInterval(() => {
                 // 現在の画像を非表示に
                 images[currentIndex].classList.remove('is-active');
-                
+
                 // 次のインデックスへ
                 currentIndex = (currentIndex + 1) % images.length;
-                
+
                 // 次の画像を表示
                 images[currentIndex].classList.add('is-active');
             }, duration);
