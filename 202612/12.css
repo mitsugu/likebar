@@ -1,0 +1,27 @@
+@layer daybase, plugins, common, custom;
+@import url("../index.css") layer(daybase);
+@import url("../image-unit.css") layer(plugins);
+@import url("../title_header.css") layer(common);
+@layer custom {
+	table, th, td {
+		border: 1px solid black!important;
+	}
+	table {
+		border-collapse: collapse;
+		width: 100%;
+		margin-top:3em;
+		margin-bottom:3em;
+	}
+	th, td {
+		padding: 8px;
+	}
+	th {
+		background-color:darkgray;
+	}
+	td {
+		text-align:left;
+	}
+	table tr td:nth-child(2) {
+		text-align: center;
+	}
+}
