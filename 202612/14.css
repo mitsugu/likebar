@@ -2,3 +2,4 @@
 @import url("../index.css") layer(daybase);
 @import url("../image-unit.css") layer(plugins);
 @import url("../title_header.css") layer(common);
+@import url("../notosans.css") layer(common);

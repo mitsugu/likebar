@@ -10,8 +10,17 @@
 	margin: 0;
 	overflow-wrap: anywhere;
 	text-wrap: pretty;
-}
 
+    text-shadow:
+        var(--title-shadow-size, 1px) 0 white,
+        calc(0px - var(--title-shadow-size, 1px)) 0 white,
+        0 var(--title-shadow-size, 1px) white,
+        0 calc(0px - var(--title-shadow-size, 1px)) white,
+        var(--title-shadow-size, 1px) var(--title-shadow-size, 1px) white,
+        calc(0px - var(--title-shadow-size, 1px)) var(--title-shadow-size, 1px) white,
+        var(--title-shadow-size, 1px) calc(0px - var(--title-shadow-size, 1px)) white,
+        calc(0px - var(--title-shadow-size, 1px)) calc(0px - var(--title-shadow-size, 1px)) white;
+}
 div.title-container {
 	position: relative;
 	width: 100%;
