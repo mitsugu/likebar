@@ -1,6 +1,15 @@
+:root {
+	--blockquote-background-color:gainsboro;
+	--blockquote-padding-inline: 1rem;
+	--blockquote-border-radius: 1rem;
+	--blockquote-border: none;
+	--blockquote-color: black;
+}
+
 blockquote {
-	background-color:gainsboro;
-	padding-left:1em;
-	padding-right:1em;
-	border-radius:1em;
+	background-color: var(--blockquote-background-color);
+	padding-inline: var(--blockquote-padding-inline);
+	border-radius: var(--blockquote-border-radius);
+	border: var(--blockquote-border);
+	color: var(--blockquote-color);
 }
