@@ -1,93 +1,253 @@
 :root {
+    /* カラーパレット */
     --line-color: #3498db;
     --dot-color: #3498db;
+
     --dot-size: 14px;
+
     --bg-color: #f8f9fa;
     --card-bg: #ffffff;
-    --text-main: #333;
-    /* エフェクト既定値 */
-    --def-duration: 0.6s;
-    --def-delay: 0s;
+
+    --text-main: #333333;
+    --text-sub: #555555;
+
+    /* アニメーション既定値 */
     --def-distance: 40px;
+    --def-entry-start: 0%;
+    --def-entry-end: 100%;
+}
+
+/* --------------------------------
+   基本レイアウト
+-------------------------------- */
+
+* {
+    box-sizing: border-box;
 }
 
 body {
     background-color: var(--bg-color);
-    font-family: sans-serif;
+    color: var(--text-main);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Noto Sans JP",
+        sans-serif;
+
     margin: 0;
     padding: 20px;
 }
 
-.timeline-container {
-    position: relative;
+/* ヘッダー */
+
+.page-header {
     max-width: 800px;
     margin: 50px auto;
-    padding-left: 40px; /* 線のスペースを確保 */
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 1.8rem;
+}
+
+.page-header p {
+    color: var(--text-sub);
+}
+
+/* メインコンテンツ */
+
+main {
+    max-width: 800px;
+    margin: auto;
+}
+
+/* --------------------------------
+   タイムライン
+-------------------------------- */
+
+.timeline-container {
+    position: relative;
+
+    padding-left: 40px;
+
+    margin: 50px auto;
 }
 
 /* 垂直線 */
+
 .timeline-line {
     position: absolute;
+
     left: 0;
     top: 0;
+
     width: 2px;
     height: 100%;
+
     background-color: var(--line-color);
 }
 
-/* 各項目 */
+/* 各タイムライン項目 */
+
 .timeline-item {
     position: relative;
+
     margin-bottom: 50px;
-    opacity: 0; /* 最初は隠す */
-    /* 指定された距離(distance)だけ右にずらしておく */
-    transform: translateX(var(--distance, var(--def-distance)));
-    transition: 
-        opacity var(--duration, var(--def-duration)) ease-out var(--delay, var(--def-delay)),
-        transform var(--duration, var(--def-duration)) ease-out var(--delay, var(--def-delay));
+
+    /* 各項目のView Timeline */
+    view-timeline-name: --item-view;
+    view-timeline-axis: block;
 }
 
-/* 表示状態 */
-.timeline-item.is-visible {
-    opacity: 1;
-    transform: translateX(0);
-}
+/* --------------------------------
+   カード
+-------------------------------- */
 
-/* ポインター（線上の丸印） */
-.timeline-dot {
-    position: absolute;
-    left: -40px; /* 親の padding-left 分戻して線の上に置く */
-    top: 20px;
-    width: var(--dot-size);
-    height: var(--dot-size);
-    background-color: var(--dot-color);
-    border: 3px solid var(--bg-color);
-    border-radius: 50%;
-    transform: translateX(-50%) scale(0); /* 最初は消しておく */
-    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) var(--delay, var(--def-delay));
-    z-index: 2;
-}
-
-/* カード表示時にポインターも出す */
-.timeline-item.is-visible .timeline-dot {
-    transform: translateX(-50%) scale(1);
-}
-
-/* カードの中身 */
 .timeline-content {
     background: var(--card-bg);
+
     padding: 20px;
+
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.1);
 }
+
+/* 日付 */
 
 .date {
     display: block;
+
     color: var(--line-color);
+
     font-weight: bold;
+
     margin-bottom: 5px;
+
     font-size: 0.9rem;
 }
 
-h3 { margin: 0 0 10px 0; font-size: 1.2rem; }
-p { margin: 0; line-height: 1.6; color: #555; }
+/* 見出し */
+
+.timeline-content h2 {
+    margin: 0 0 10px;
+
+    font-size: 1.2rem;
+}
+
+/* 本文 */
+
+.timeline-content p {
+    margin: 0;
+
+    line-height: 1.8;
+
+    color: var(--text-sub);
+}
+
+/* --------------------------------
+   ポインター
+-------------------------------- */
+
+.timeline-dot {
+    position: absolute;
+
+    left: -40px;
+    top: 20px;
+
+    width: var(--dot-size);
+    height: var(--dot-size);
+
+    background-color: var(--dot-color);
+
+    border: 3px solid var(--bg-color);
+
+    border-radius: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 2;
+}
+
+/* --------------------------------
+   アニメーション
+-------------------------------- */
+
+@keyframes card-in {
+
+    from {
+        opacity: 0;
+
+        translate:
+            var(--distance, var(--def-distance)) 0;
+    }
+
+    to {
+        opacity: 1;
+
+        translate: 0 0;
+    }
+}
+
+@keyframes dot-in {
+
+    from {
+        scale: 0;
+    }
+
+    to {
+        scale: 1;
+    }
+}
+
+/* --------------------------------
+   Scroll-driven Animations
+-------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* カード */
+
+    .timeline-content {
+
+        animation: card-in linear both;
+
+        animation-timeline: --item-view;
+
+        animation-range:
+            entry var(--entry-start, var(--def-entry-start))
+            entry var(--entry-end, var(--def-entry-end));
+    }
+
+    /* 丸印 */
+
+    .timeline-dot {
+
+        animation: dot-in linear both;
+
+        animation-timeline: --item-view;
+
+        animation-range:
+            entry var(--entry-start, var(--def-entry-start))
+            entry var(--entry-end, var(--def-entry-end));
+    }
+}
+
+/* --------------------------------
+   フッター
+-------------------------------- */
+
+.page-footer {
+    max-width: 800px;
+
+    margin: 80px auto 30px;
+
+    text-align: center;
+
+    color: var(--text-sub);
+
+    font-size: 0.85rem;
+}
+
