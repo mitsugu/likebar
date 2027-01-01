@@ -1,0 +1,18 @@
+@layer daybase, plugins, common, custom;
+@import url("../index.css") layer(daybase);
+@import url("../image-unit.css") layer(plugins);
+table {
+	table-layout: auto;
+	border-collapse:collapse;
+	width:100%;
+}
+table th, table td {
+	width: 1em;
+	white-space: nowrap;
+	border: 1px solid #6b7280;
+	padding-inline: 0.3em;
+}
+
+table th {
+	background-color:silver;
+}
